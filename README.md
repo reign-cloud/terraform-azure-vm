@@ -23,3 +23,22 @@ This project demonstrates infrastructure as code (IaC) using Terraform to deploy
 - Terraform installed
 - Azure CLI installed and authenticated
 - Active Azure subscription
+
+## Usage
+
+Clone the repo and navigate into either approach:
+
+```bash
+cd azure-vm/
+terraform init
+terraform plan
+terraform apply
+```
+
+Both `azure-vm/` and `azure-vm-modules/` follow the same init → plan → apply workflow. Run `terraform destroy` when done to avoid ongoing Azure costs.
+
+## Key Learnings
+
+- Direct resource blocks (`azure-vm/`) are faster to read top-to-bottom but get repetitive across multiple VMs
+- The module-based approach (`azure-vm-modules/`) trades some upfront complexity for reusability — adding a second VM means passing new variables into the module rather than duplicating resource blocks
+- SSH key authentication was configured at the resource level rather than relying on Azure-generated passwords, for better security practice and easier automation downstream
